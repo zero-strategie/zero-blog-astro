@@ -1,4 +1,5 @@
 ---
+import ArticleCta from '../components/ArticleCta.astro';
 import type { ShareImage } from '../components/BaseHead.astro';
 import Blocks from '../components/Blocks.astro';
 import CmsImage from '../components/CmsImage.astro';
@@ -257,6 +258,7 @@ const COVER_SIZES = '(min-width: 64rem) 64rem, 100vw';
 			<Faq items={article.faq} />
 			<Sources sources={article.sources} />
 			<TagList tags={article.tags} />
+			<ArticleCta />
 		</div>
 	</article>
 </Layout>
