@@ -334,8 +334,22 @@ hr {
 	}
 }
 
+/* Formulaire de la lettre (composant Newsletter) : seuls champs du site. */
+input,
+button {
+	padding: 0.5rem;
+	font: inherit;
+}
+
+button {
+	border: 0;
+	background: var(--ink);
+	color: var(--paper);
+}
+
 /* Impression minimale : texte seul, sans navigation ni trame. La licence du pied de page reste. */
 @media print {
+	.no-print,
 	body > header,
 	.skip-link {
 		display: none;

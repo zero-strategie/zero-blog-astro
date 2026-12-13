@@ -2,7 +2,7 @@
 import { ARTICLE_CTA } from '../consts';
 ---
 
-<aside class="article-cta" aria-label={ARTICLE_CTA.label}>
+<aside class="article-cta no-print" aria-label={ARTICLE_CTA.label}>
 	<p>
 		{ARTICLE_CTA.text} <a href={ARTICLE_CTA.link.href}>{ARTICLE_CTA.link.label}</a>.
 	</p>
@@ -13,13 +13,5 @@ import { ARTICLE_CTA } from '../consts';
 		margin-top: 3rem;
 		padding: 0 1rem;
 		border: 2px solid var(--ink);
-	}
-	.article-cta a {
-		color: var(--ink-red-text);
-	}
-	@media print {
-		.article-cta {
-			display: none;
-		}
 	}
 </style>

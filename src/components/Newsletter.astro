@@ -1,0 +1,23 @@
+---
+import { NEWSLETTER } from '../consts';
+---
+
+<section class="newsletter no-print" aria-labelledby="lettre-titre">
+	<h2 id="lettre-titre">{NEWSLETTER.title}</h2>
+	<p>{NEWSLETTER.text}</p>
+	<form method="post" action={NEWSLETTER.action}>
+		<input type="hidden" name="l" value={NEWSLETTER.listUuid} />
+		<input type="hidden" name="next" value={NEWSLETTER.thanksUrl} />
+		<label for="lettre-email">{NEWSLETTER.emailLabel}</label>
+		<input id="lettre-email" type="email" name="email" required autocomplete="email" />
+		<button type="submit">{NEWSLETTER.submitLabel}</button>
+		<!-- Pot de miel : listmonk rejette l'envoi si ce champ est rempli (robots). -->
+		<label hidden>
+			{NEWSLETTER.honeypotLabel}
+			<input type="text" name="nonce" tabindex="-1" autocomplete="off" />
+		</label>
+	</form>
+	<p>
+		<small>{NEWSLETTER.privacy}</small>
+	</p>
+</section>
