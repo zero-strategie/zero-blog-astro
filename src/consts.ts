@@ -8,7 +8,10 @@ import type { ContentType, SourceLevel } from './types/domain';
 export const SITE_TITLE = 'zero-stratégie';
 export const SITE_TAGLINE = 'carnet indépendant — open source, IA, souveraineté';
 export const SITE_DESCRIPTION =
-	"Carnet indépendant sur l'open source, l'IA et la souveraineté numérique.";
+	"Veille sur l'IA souveraine et l'open source pour les experts-comptables : où vont les données de vos clients, ce que permet le droit, ce qui marche.";
+/** Title de l'accueil : la marque d'abord, puis l'offre. Les autres pages gardent « Page — zero-stratégie ». */
+export const HOME_TITLE =
+	'zero-stratégie — Veille IA souveraine et open source pour experts-comptables';
 export const DEFAULT_SHARE_IMAGE_PATH = '/og-default.png';
 
 export const NAV_LINKS = [
@@ -18,6 +21,10 @@ export const NAV_LINKS = [
 ] as const;
 
 export const SOURCE_URL = 'https://github.com/zero-strategie/zero-blog-astro';
+export const AUTHOR_SITE_URL = 'https://me.zero-strategie.dev/';
+export const CONTACT_EMAIL = 'contact@zero-strategie.dev';
+const contactHref = (subject: string): string =>
+	`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;
 export const RSS_PATH = '/rss.xml';
 
 // Licence provisoire (Q1), à faire confirmer par le client.
@@ -74,12 +81,12 @@ export const FOOTER_LINKS = [
 	{ href: SOURCE_URL, label: 'GitHub' },
 ] as const;
 
-// Manifeste provisoire (Q2), à faire confirmer par le client.
 export const MANIFESTO = {
 	kicker: 'Ligne éditoriale',
-	title: 'Une veille indépendante sur l’open source, l’IA et leurs enjeux géopolitiques.',
+	title:
+		'L’IA et l’open source, vus depuis un cabinet qui ne peut pas exposer les données de ses clients.',
 	paragraphs: [
-		"zero-stratégie relaie et explique l'actualité de l'open source, de l'intelligence artificielle et de la souveraineté numérique, là où elle croise les décisions publiques et les rapports de force entre États.",
+		"zero-stratégie relaie et explique l'actualité de l'open source, de l'intelligence artificielle et de la souveraineté numérique, pour les experts-comptables et les professions tenues au secret : où sont hébergées les données, ce que disent les textes, quels outils tiennent leurs promesses.",
 		"Chaque article s'appuie sur des sources citées et datées. Les faits sont présentés tels qu'ils sont, les positions de chaque partie attribuées à leurs auteurs, et toute opinion est signalée comme telle.",
 	],
 } as const;
@@ -94,16 +101,38 @@ export const ARCHIVE_TITLE = 'Archive';
 export const ARCHIVE_DESCRIPTION = 'Tous les articles publiés, du plus récent au plus ancien.';
 export const EMPTY_ARCHIVE_MESSAGE = "Rien d'imprimé pour l'instant. Revenez au prochain tirage.";
 
-// Texte À propos provisoire (Q2), à faire confirmer par le client.
 export const ABOUT = {
 	title: 'À propos',
-	description: 'Qui écrit ce carnet, et pourquoi il est imprimé sur un serveur à soi.',
+	description:
+		"Nicolas AMOS DJORO, développeur freelance : intégration d'IA souveraine et open source pour les cabinets d'expertise comptable.",
+	author: 'Nicolas AMOS DJORO',
+	lead: "Je suis Nicolas AMOS DJORO, développeur freelance. J'aide les cabinets d'expertise comptable à utiliser l'IA sans faire sortir les données de leurs clients de chez eux.",
 	paragraphs: [
-		"zero-stratégie est un carnet indépendant tenu par un développeur freelance. Il rassemble des notes sur l'open source, l'intelligence artificielle et la souveraineté numérique, écrites pour être lues, discutées et réutilisées.",
+		"zero-stratégie est mon carnet de veille : des notes sourcées sur l'open source, l'intelligence artificielle et la souveraineté numérique, écrites pour être lues, discutées et réutilisées.",
 		'Le site est volontairement léger : pas de pistage, pas de script, pas de régie publicitaire. Les articles sont publiés sous licence libre, et le code du carnet est ouvert.',
-		"Une remarque, une correction, une idée d'article ? Le dépôt source est le meilleur endroit pour écrire.",
 	],
-	contact: { label: 'Écrire via le dépôt source', href: SOURCE_URL },
+	servicesTitle: 'Ce que je fais pour les cabinets',
+	services: [
+		'Installer un assistant IA hébergé chez vous ou sur un serveur en France, pour rédiger, résumer et chercher dans vos dossiers sans envoyer de données à un service américain.',
+		'Auditer les outils IA déjà utilisés au cabinet : où partent les données, sous quel contrat, avec quel risque pour le secret professionnel.',
+		"Brancher l'IA sur vos logiciels et vos documents existants, avec des briques open source que vous gardez si nous arrêtons de travailler ensemble.",
+	],
+	contactTitle: 'Me contacter',
+	contactText: 'Un projet, une question sur vos outils actuels ? Écrivez-moi.',
+	contact: { label: CONTACT_EMAIL, href: contactHref('Prise de contact depuis zero-stratégie') },
+	authorSite: { label: 'Mon profil et mes références', href: AUTHOR_SITE_URL },
+	source: {
+		text: 'Une correction sur un article ? Le dépôt source est aussi ouvert :',
+		label: 'écrire via le dépôt source',
+		href: SOURCE_URL,
+	},
+} as const;
+
+/** Appel de fin d'article (composant ArticleCta) : lien direct vers le contact, sans script. */
+export const ARTICLE_CTA = {
+	label: 'Cabinets',
+	text: "Vous êtes un cabinet d'expertise comptable et voulez utiliser l'IA sans exposer les données de vos clients ?",
+	link: { label: 'Parlons-en', href: contactHref('IA et données clients : parlons-en') },
 } as const;
 
 export const NOT_FOUND = {

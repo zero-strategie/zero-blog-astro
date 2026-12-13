@@ -5,16 +5,54 @@ import { ABOUT, SITE_TITLE } from '../consts';
 
 <Layout title={`${ABOUT.title} — ${SITE_TITLE}`} description={ABOUT.description}>
 	<h1>{ABOUT.title}</h1>
+	<p class="lead">{ABOUT.lead}</p>
 	{ABOUT.paragraphs.map((paragraph) => (
 		<p>{paragraph}</p>
 	))}
-	<p>
+
+	<h2>{ABOUT.servicesTitle}</h2>
+	<ul class="services">
+		{ABOUT.services.map((service) => (
+			<li>{service}</li>
+		))}
+	</ul>
+
+	<h2>{ABOUT.contactTitle}</h2>
+	<p>{ABOUT.contactText}</p>
+	<p class="contact">
 		<a href={ABOUT.contact.href}>{ABOUT.contact.label}</a>
+		<span aria-hidden="true">·</span>
+		<a href={ABOUT.authorSite.href}>{ABOUT.authorSite.label}</a>
+	</p>
+	<p class="source">
+		{ABOUT.source.text} <a href={ABOUT.source.href}>{ABOUT.source.label}</a>.
 	</p>
 </Layout>
 
 <style>
-	p {
+	p,
+	ul {
 		max-width: var(--measure);
+	}
+	.lead {
+		font-size: 1.15rem;
+	}
+	h2 {
+		margin-top: 2.5rem;
+		padding-top: 0.5rem;
+		border-top: 4px double var(--ink);
+	}
+	.services li {
+		margin-bottom: 0.75em;
+	}
+	.contact {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1rem;
+		font-family: var(--font-mono);
+	}
+	.source {
+		color: var(--ink-soft);
+		font-size: 0.9rem;
 	}
 </style>

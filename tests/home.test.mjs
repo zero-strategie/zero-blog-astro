@@ -8,7 +8,7 @@ import { FIXTURE_ARTICLES } from '../scripts/lib/fixtures.mjs';
 const consts = readFileSync(new URL('../src/consts.ts', import.meta.url), 'utf8');
 const manifestoBlock = consts.match(/export const MANIFESTO = \{([\s\S]*?)\} as const;/)?.[1] ?? '';
 const MANIFESTO = {
-	title: manifestoBlock.match(/title: '([^']+)'/)?.[1] ?? '',
+	title: manifestoBlock.match(/title:\s*'([^']+)'/)?.[1] ?? '',
 	paragraphs: [
 		...(manifestoBlock.match(/paragraphs: \[([\s\S]*?)\],/)?.[1] ?? '').matchAll(/"([^"]+)"/g),
 	].map(([, text]) => text),
