@@ -1,6 +1,7 @@
 ---
 import ArticleRow from '../components/ArticleRow.astro';
 import FeaturedArticle from '../components/FeaturedArticle.astro';
+import Newsletter from '../components/Newsletter.astro';
 import Layout from '../layouts/Layout.astro';
 import {
 	EMPTY_HOME_MESSAGE,
@@ -59,6 +60,7 @@ const { featured, summary } = splitFeatured(await getArticles());
 	) : (
 		<p class="empty">{EMPTY_HOME_MESSAGE}</p>
 	)}
+	<Newsletter />
 </Layout>
 
 <style>

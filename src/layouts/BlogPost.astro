@@ -7,6 +7,7 @@ import ContentTypeBadge from '../components/ContentTypeBadge.astro';
 import Erratum from '../components/Erratum.astro';
 import Faq from '../components/Faq.astro';
 import FormattedDate from '../components/FormattedDate.astro';
+import Newsletter from '../components/Newsletter.astro';
 import Sources from '../components/Sources.astro';
 import Stamp from '../components/Stamp.astro';
 import TagList from '../components/TagList.astro';
@@ -259,6 +260,7 @@ const COVER_SIZES = '(min-width: 64rem) 64rem, 100vw';
 			<Sources sources={article.sources} />
 			<TagList tags={article.tags} />
 			<ArticleCta />
+			<Newsletter />
 		</div>
 	</article>
 </Layout>

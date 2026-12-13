@@ -128,6 +128,35 @@ export const ABOUT = {
 	},
 } as const;
 
+/**
+ * La lettre (composant Newsletter) : formulaire HTML pur, posté sur listmonk
+ * (zero-infra, roles/listmonk). `listUuid` doit rester listmonk_list_uuid ;
+ * `thanksUrl` doit rester listmonk_thanks_url, seule redirection que listmonk accepte.
+ */
+export const NEWSLETTER = {
+	title: 'La lettre',
+	text: "Un article par semaine sur l'IA souveraine et l'open source pour les cabinets, dans votre boîte mail.",
+	action: 'https://lettre.zero-strategie.dev/subscription/form',
+	listUuid: 'd8ea5f62-94d1-4c0f-aa82-4130fff09ccb',
+	thanksUrl: 'https://zero-strategie.dev/lettre/merci/',
+	emailLabel: 'Votre adresse e-mail',
+	submitLabel: "S'inscrire",
+	honeypotLabel: 'Ne pas remplir ce champ',
+	privacy:
+		'Sans pistage : ni pixel, ni lien espion. Un mail de confirmation, puis désinscription en un clic dans chaque lettre.',
+} as const;
+
+export const NEWSLETTER_THANKS = {
+	title: 'Presque fini',
+	description:
+		'Confirmez votre inscription à la lettre de zero-stratégie depuis le mail que vous venez de recevoir.',
+	paragraphs: [
+		'Un mail de confirmation vient de partir vers votre adresse. Cliquez sur le lien qu’il contient : sans ce clic, vous ne recevrez rien.',
+		'Rien dans votre boîte ? Regardez dans les indésirables, ou écrivez-moi.',
+	],
+	back: { label: "Revenir à l'accueil", href: '/' },
+} as const;
+
 /** Appel de fin d'article (composant ArticleCta) : lien direct vers le contact, sans script. */
 export const ARTICLE_CTA = {
 	label: 'Cabinets',
