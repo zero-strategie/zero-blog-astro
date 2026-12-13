@@ -5,6 +5,7 @@ import Newsletter from '../components/Newsletter.astro';
 import Layout from '../layouts/Layout.astro';
 import {
 	EMPTY_HOME_MESSAGE,
+	HOME_PRODUCT,
 	HOME_TITLE,
 	MANIFESTO,
 	SITE_DESCRIPTION,
@@ -25,6 +26,9 @@ const { featured, summary } = splitFeatured(await getArticles());
 		{MANIFESTO.paragraphs.map((paragraph) => (
 			<p>{paragraph}</p>
 		))}
+		<p>
+			{HOME_PRODUCT.text} <a href={HOME_PRODUCT.link.href}>{HOME_PRODUCT.link.label}</a>.
+		</p>
 	</section>
 	{featured ? (
 		<>

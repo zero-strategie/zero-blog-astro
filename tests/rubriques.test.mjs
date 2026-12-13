@@ -85,12 +85,13 @@ const navLinks = (html) =>
 		text: text.trim(),
 	}));
 
-test('la navigation contient les 5 rubriques dans la seconde ligne, après les 3 liens principaux', () => {
+test('la navigation contient les 5 rubriques dans la seconde ligne, après les 4 liens principaux', () => {
 	assert.deepEqual(
 		navLinks(pageNamed('client/index.html')).map(({ href }) => href),
 		[
 			'/',
 			'/blog/',
+			'/zero-audit/',
 			'/about/',
 			'/rubriques/open-source/',
 			'/rubriques/ia/',

@@ -1,0 +1,71 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { ZERO_AUDIT } from '../consts';
+---
+
+<Layout title={ZERO_AUDIT.title} description={ZERO_AUDIT.description}>
+	<h1>{ZERO_AUDIT.heading}</h1>
+	<p class="lead">{ZERO_AUDIT.lead}</p>
+	<p>
+		{ZERO_AUDIT.onlineText} <a href={ZERO_AUDIT.online.href}>{ZERO_AUDIT.online.label}</a>.
+	</p>
+
+	<h2>{ZERO_AUDIT.offersTitle}</h2>
+	<div class="offers">
+		{ZERO_AUDIT.offers.map((offer) => (
+			<article class="offer">
+				<h3>{offer.name}</h3>
+				<p class="price">{offer.price}</p>
+				<p>{offer.text}</p>
+				{'code' in offer && <code>{offer.code}</code>}
+				<p>
+					<a href={offer.link.href}>{offer.link.label}</a>
+				</p>
+			</article>
+		))}
+	</div>
+
+	<h2>{ZERO_AUDIT.faqTitle}</h2>
+	{ZERO_AUDIT.faq.map(({ question, answer }) => (
+		<>
+			<h3>{question}</h3>
+			<p>{answer}</p>
+		</>
+	))}
+</Layout>
+
+<style>
+	p {
+		max-width: var(--measure);
+	}
+	.lead {
+		font-size: 1.15rem;
+	}
+	h2 {
+		margin-top: 2.5rem;
+		padding-top: 0.5rem;
+		border-top: 4px double var(--ink);
+	}
+	.offers {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+		gap: 1rem;
+	}
+	.offer {
+		padding: 0 1rem;
+		border: 2px solid var(--ink);
+	}
+	.offer h3 {
+		margin-top: 1rem;
+	}
+	.price {
+		color: var(--ink-red-text);
+		font-family: var(--font-mono);
+		font-weight: 700;
+	}
+	.offer code {
+		display: block;
+		overflow-wrap: anywhere;
+		font-size: 0.8rem;
+	}
+</style>

@@ -17,6 +17,7 @@ export const DEFAULT_SHARE_IMAGE_PATH = '/og-default.png';
 export const NAV_LINKS = [
 	{ href: '/', label: 'Accueil' },
 	{ href: '/blog/', label: 'Archive' },
+	{ href: '/zero-audit/', label: 'zero-audit' },
 	{ href: '/about/', label: 'À propos' },
 ] as const;
 
@@ -126,6 +127,66 @@ export const ABOUT = {
 		label: 'écrire via le dépôt source',
 		href: SOURCE_URL,
 	},
+} as const;
+
+/**
+ * Page produit /zero-audit/. Les faits viennent du dépôt zero-audit (README,
+ * COPYRIGHT, CLA.md) : ne rien promettre ici qui n'y figure pas.
+ */
+export const ZERO_AUDIT = {
+	title: 'zero-audit, l’audit SEO technique libre — zero-stratégie',
+	description:
+		"zero-audit liste ce qui gêne le référencement d'un site. Libre sous AGPL, en licence commerciale pour l'intégrer, ou audit réalisé pour vous, sur devis.",
+	heading: 'zero-audit',
+	lead: "zero-audit explore un site comme le ferait un moteur de recherche et liste ce qui gêne son référencement : pages en erreur, redirections en chaîne, titres et descriptions manquants ou en double, liens internes cassés, HTTPS incomplet, robots.txt, sitemap et llms.txt. Chaque audit est conservé tel quel, pour voir ce qui a changé d'une fois sur l'autre.",
+	onlineText: 'Le plus simple pour voir ce que ça donne :',
+	online: { label: 'essayer la version en ligne', href: 'https://audit.zero-strategie.dev/' },
+	offersTitle: 'Trois façons de l’utiliser',
+	offers: [
+		{
+			name: 'Libre',
+			price: 'Gratuit',
+			text: "Le moteur est publié sous licence AGPL-3.0 : vous l'installez, l'utilisez en ligne de commande ou comme bibliothèque, l'étudiez et le modifiez.",
+			code: 'npm install @zero-strategie/zero-audit-core',
+			link: { label: 'Le code sur GitHub', href: 'https://github.com/zero-strategie/zero-audit' },
+		},
+		{
+			name: 'Licence commerciale',
+			price: 'Sur devis',
+			text: "Pour les agences et éditeurs de logiciels qui veulent intégrer ou héberger zero-audit dans leur propre produit sans les obligations de l'AGPL, notamment sans publier leur code.",
+			link: { label: 'Demander un devis', href: contactHref('zero-audit : licence commerciale') },
+		},
+		{
+			name: 'Audit réalisé pour vous',
+			price: 'Sur devis',
+			text: "Je lance l'audit de votre site, je trie les résultats et je vous remets un plan de correction par ordre de priorité, expliqué sans jargon.",
+			link: { label: 'Demander un devis', href: contactHref('zero-audit : audit de mon site') },
+		},
+	],
+	faqTitle: 'La double licence, en clair',
+	faq: [
+		{
+			question: 'Pourquoi deux licences ?',
+			answer:
+				"Le code public reste sous AGPL-3.0 : tout le monde peut l'utiliser et l'améliorer. Zero Stratégie propose en plus une licence commerciale, pour ceux que les obligations de l'AGPL empêchent de l'intégrer à un produit fermé. C'est aussi sous cette autre licence que tourne la version en ligne.",
+		},
+		{
+			question: 'Ai-je besoin de la licence commerciale ?',
+			answer:
+				"Pour auditer vos propres sites avec l'outil tel quel, non : l'AGPL suffit. La question se pose si vous modifiez zero-audit et le proposez à d'autres, par exemple comme service en ligne, sans vouloir publier vos modifications. Dans le doute, écrivez-moi ; ceci n'est pas un avis juridique.",
+		},
+		{
+			question: 'Et si je contribue au code ?',
+			answer:
+				"Chaque contribution passe par un accord de contribution (CLA) : vous restez propriétaire de votre code et accordez à Zero Stratégie le droit de le distribuer aussi sous licence commerciale. C'est ce qui permet la double licence.",
+		},
+	],
+} as const;
+
+/** Lien de l'accueil vers la page produit. */
+export const HOME_PRODUCT = {
+	text: 'Un outil libre issu de ce carnet :',
+	link: { label: 'zero-audit, l’audit SEO technique', href: '/zero-audit/' },
 } as const;
 
 /**
