@@ -4,6 +4,9 @@ import { ZERO_AUDIT } from '../consts';
 ---
 
 <Layout title={ZERO_AUDIT.title} description={ZERO_AUDIT.description}>
+	<p class="back">
+		<a href={ZERO_AUDIT.back.href}>{ZERO_AUDIT.back.label}</a>
+	</p>
 	<h1>{ZERO_AUDIT.heading}</h1>
 	<p class="lead">{ZERO_AUDIT.lead}</p>
 	<p>
@@ -37,6 +40,10 @@ import { ZERO_AUDIT } from '../consts';
 <style>
 	p {
 		max-width: var(--measure);
+	}
+	.back {
+		font-family: var(--font-mono);
+		font-size: 0.85rem;
 	}
 	.lead {
 		font-size: 1.15rem;

@@ -91,7 +91,7 @@ test('la navigation contient les 5 rubriques dans la seconde ligne, après les 4
 		[
 			'/',
 			'/blog/',
-			'/zero-audit/',
+			'/outils/',
 			'/about/',
 			'/rubriques/open-source/',
 			'/rubriques/ia/',

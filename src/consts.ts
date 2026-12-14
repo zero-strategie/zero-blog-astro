@@ -8,18 +8,21 @@ import type { ContentType, SourceLevel } from './types/domain';
 export const SITE_TITLE = 'zero-stratégie';
 export const SITE_TAGLINE = 'carnet indépendant — open source, IA, souveraineté';
 export const SITE_DESCRIPTION =
-	"Veille sur l'IA souveraine et l'open source pour les experts-comptables : où vont les données de vos clients, ce que permet le droit, ce qui marche.";
+	"Veille sur l'IA souveraine et l'open source pour les professionnels qui ne peuvent pas exposer leurs données : ce que dit le droit, ce qui marche.";
 /** Title de l'accueil : la marque d'abord, puis l'offre. Les autres pages gardent « Page — zero-stratégie ». */
-export const HOME_TITLE =
-	'zero-stratégie — Veille IA souveraine et open source pour experts-comptables';
+export const HOME_TITLE = 'zero-stratégie — IA souveraine et open source, sans exposer vos données';
 export const DEFAULT_SHARE_IMAGE_PATH = '/og-default.png';
 
-export const NAV_LINKS = [
+/**
+ * `sections` : premiers segments d'URL qui allument aussi ce lien (les pages
+ * produit vivent hors de /outils/ mais appartiennent à cette entrée du menu).
+ */
+export const NAV_LINKS: readonly { href: string; label: string; sections?: readonly string[] }[] = [
 	{ href: '/', label: 'Accueil' },
 	{ href: '/blog/', label: 'Archive' },
-	{ href: '/zero-audit/', label: 'zero-audit' },
+	{ href: '/outils/', label: 'Outils', sections: ['zero-audit'] },
 	{ href: '/about/', label: 'À propos' },
-] as const;
+];
 
 export const SOURCE_URL = 'https://github.com/zero-strategie/zero-blog-astro';
 export const AUTHOR_SITE_URL = 'https://me.zero-strategie.dev/';
@@ -85,9 +88,9 @@ export const FOOTER_LINKS = [
 export const MANIFESTO = {
 	kicker: 'Ligne éditoriale',
 	title:
-		'L’IA et l’open source, vus depuis un cabinet qui ne peut pas exposer les données de ses clients.',
+		'L’IA et l’open source, pour ceux qui ne peuvent pas exposer les données qu’on leur confie.',
 	paragraphs: [
-		"zero-stratégie relaie et explique l'actualité de l'open source, de l'intelligence artificielle et de la souveraineté numérique, pour les experts-comptables et les professions tenues au secret : où sont hébergées les données, ce que disent les textes, quels outils tiennent leurs promesses.",
+		"zero-stratégie relaie et explique l'actualité de l'open source, de l'intelligence artificielle et de la souveraineté numérique, pour les professionnels qui ne peuvent pas exposer leurs données (cabinets, professions tenues au secret, PME, développeurs) : où sont hébergées les données, ce que disent les textes, quels outils tiennent leurs promesses.",
 		"Chaque article s'appuie sur des sources citées et datées. Les faits sont présentés tels qu'ils sont, les positions de chaque partie attribuées à leurs auteurs, et toute opinion est signalée comme telle.",
 	],
 } as const;
@@ -105,9 +108,9 @@ export const EMPTY_ARCHIVE_MESSAGE = "Rien d'imprimé pour l'instant. Revenez au
 export const ABOUT = {
 	title: 'À propos',
 	description:
-		"Nicolas AMOS DJORO, développeur freelance : intégration d'IA souveraine et open source pour les cabinets d'expertise comptable.",
+		'Nicolas AMOS DJORO, développeur freelance : IA souveraine et outils open source pour les professionnels qui ne peuvent pas exposer leurs données.',
 	author: 'Nicolas AMOS DJORO',
-	lead: "Je suis Nicolas AMOS DJORO, développeur freelance. J'aide les cabinets d'expertise comptable à utiliser l'IA sans faire sortir les données de leurs clients de chez eux.",
+	lead: "Je suis Nicolas AMOS DJORO, développeur freelance. J'aide les professionnels tenus au secret à utiliser l'IA sans faire sortir les données de leurs clients de chez eux.",
 	paragraphs: [
 		"zero-stratégie est mon carnet de veille : des notes sourcées sur l'open source, l'intelligence artificielle et la souveraineté numérique, écrites pour être lues, discutées et réutilisées.",
 		'Le site est volontairement léger : pas de pistage, pas de script, pas de régie publicitaire. Les articles sont publiés sous licence libre, et le code du carnet est ouvert.',
@@ -130,6 +133,31 @@ export const ABOUT = {
 } as const;
 
 /**
+ * Page /outils/ : la liste des outils. Un outil « en préparation » n'a pas de
+ * lien : ne rien y promettre (date, prix, fonctions) tant qu'il n'est pas sorti.
+ */
+export const TOOLS = {
+	title: 'Outils',
+	description:
+		'Des outils libres pour utiliser le numérique sans céder vos données : zero-audit, l’audit SEO technique, et un outil de masquage de données en préparation.',
+	lead: 'Des outils libres pour utiliser le numérique sans céder vos données. Le code est public, vous pouvez les installer chez vous.',
+	items: [
+		{
+			name: 'zero-audit',
+			status: 'Disponible',
+			text: "L'audit SEO technique libre : il explore votre site, liste ce qui gêne son référencement et garde l'historique de chaque audit. Le calcul du score est lisible dans le code, et les résultats restent sur votre machine si vous l'installez.",
+			link: { label: 'Découvrir zero-audit', href: '/zero-audit/' },
+		},
+		{
+			name: 'Masquage de données',
+			status: 'En préparation',
+			text: "Masquer les données sensibles d'un document avant de l'envoyer à une IA. La lettre annoncera sa sortie.",
+		},
+	],
+	newsletterTitle: 'Être prévenu des sorties',
+} as const;
+
+/**
  * Page produit /zero-audit/. Les faits viennent du dépôt zero-audit (README,
  * COPYRIGHT, CLA.md) : ne rien promettre ici qui n'y figure pas.
  */
@@ -138,6 +166,7 @@ export const ZERO_AUDIT = {
 	description:
 		"zero-audit liste ce qui gêne le référencement d'un site. Libre sous AGPL, en licence commerciale pour l'intégrer, ou audit réalisé pour vous, sur devis.",
 	heading: 'zero-audit',
+	back: { label: '← Tous les outils', href: '/outils/' },
 	lead: "zero-audit explore un site comme le ferait un moteur de recherche et liste ce qui gêne son référencement : pages en erreur, redirections en chaîne, titres et descriptions manquants ou en double, liens internes cassés, HTTPS incomplet, robots.txt, sitemap et llms.txt. Chaque audit est conservé tel quel, pour voir ce qui a changé d'une fois sur l'autre.",
 	onlineText: 'Le plus simple pour voir ce que ça donne :',
 	online: { label: 'essayer la version en ligne', href: 'https://audit.zero-strategie.dev/' },
@@ -196,7 +225,7 @@ export const HOME_PRODUCT = {
  */
 export const NEWSLETTER = {
 	title: 'La lettre',
-	text: "Un article par semaine sur l'IA souveraine et l'open source pour les cabinets, dans votre boîte mail.",
+	text: "Un article par semaine sur l'IA souveraine et l'open source, pour garder la main sur vos données, dans votre boîte mail.",
 	action: 'https://lettre.zero-strategie.dev/subscription/form',
 	listUuid: 'd8ea5f62-94d1-4c0f-aa82-4130fff09ccb',
 	thanksUrl: 'https://zero-strategie.dev/lettre/merci/',
@@ -220,8 +249,8 @@ export const NEWSLETTER_THANKS = {
 
 /** Appel de fin d'article (composant ArticleCta) : lien direct vers le contact, sans script. */
 export const ARTICLE_CTA = {
-	label: 'Cabinets',
-	text: "Vous êtes un cabinet d'expertise comptable et voulez utiliser l'IA sans exposer les données de vos clients ?",
+	label: 'Vos données',
+	text: "Vous voulez utiliser l'IA sans exposer les données de vos clients ?",
 	link: { label: 'Parlons-en', href: contactHref('IA et données clients : parlons-en') },
 } as const;
 

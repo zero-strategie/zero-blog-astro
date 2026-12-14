@@ -26,7 +26,7 @@ const navOf = (html) => navsOf(html)[0] ?? '';
 const rubriquesNavOf = (html) => navsOf(html)[1] ?? '';
 const links = (html) => [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];
 
-test('la navigation principale est un <nav aria-label> : Accueil, Archive, zero-audit et À propos', () => {
+test('la navigation principale est un <nav aria-label> : Accueil, Archive, Outils et À propos', () => {
 	const nav = navOf(pageNamed('client/index.html'));
 	assert.match(nav, /^<nav\b[^>]*\baria-label="[^"]+"/);
 	const entries = links(nav).map(([, attributes, text]) => [
@@ -36,7 +36,7 @@ test('la navigation principale est un <nav aria-label> : Accueil, Archive, zero-
 	assert.deepEqual(entries, [
 		['/', 'Accueil'],
 		['/blog/', 'Archive'],
-		['/zero-audit/', 'zero-audit'],
+		['/outils/', 'Outils'],
 		['/about/', 'À propos'],
 	]);
 });
@@ -93,7 +93,8 @@ const ACTIVE_LABEL_BY_PAGE = {
 	'client/index.html': 'Accueil',
 	'blog/index.html': 'Archive',
 	'blog/cloud-act-donnees-europeennes/index.html': 'Archive',
-	'zero-audit/index.html': 'zero-audit',
+	'outils/index.html': 'Outils',
+	'zero-audit/index.html': 'Outils',
 	'about/index.html': 'À propos',
 };
 

@@ -15,7 +15,7 @@ const CONTACT = 'mailto:contact@zero-strategie.dev';
 test('/about/ nomme l’auteur, dit pour qui il travaille et donne un contact direct', () => {
 	const main = mainOf(about);
 	assert.match(main, /Nicolas AMOS DJORO/);
-	assert.match(main, /expertise comptable/);
+	assert.match(main, /tenus au secret/);
 	assert.match(main, new RegExp(`<a\\b[^>]*href="${CONTACT}[^"]*"`));
 	assert.match(main, /<a\b[^>]*href="https:\/\/me\.zero-strategie\.dev\/?"/);
 });
@@ -28,11 +28,11 @@ test('l’accueil a un title, une description et un H1 qui disent l’offre', ()
 	const title = home.match(/<title>([^<]+)<\/title>/)?.[1] ?? '';
 	assert.match(title, /^zero-stratégie — /);
 	assert.match(title, /IA souveraine/);
-	assert.match(title, /experts-comptables/);
+	assert.match(title, /données/);
 	const description = home.match(/<meta name="description" content="([^"]+)"/)?.[1] ?? '';
-	assert.match(description, /experts-comptables/);
+	assert.match(description, /professionnels/);
 	assert.ok(description.length <= 160, `description de ${description.length} caractères`);
-	assert.match(mainOf(home).match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '', /cabinets?/);
+	assert.match(mainOf(home).match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '', /données/);
 });
 
 test('chaque article finit par un appel à parler, en lien vers le contact, sans script', () => {
