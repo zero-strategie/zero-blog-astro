@@ -17,8 +17,10 @@ import HeaderLink from './HeaderLink.astro';
 	</p>
 	<p class="tagline">{SITE_TAGLINE}</p>
 	<nav aria-label={NAV_LABEL}>
-		{NAV_LINKS.map(({ href, label }) => (
-			<HeaderLink href={href}>{label}</HeaderLink>
+		{NAV_LINKS.map(({ href, label, sections }) => (
+			<HeaderLink href={href} sections={sections}>
+				{label}
+			</HeaderLink>
 		))}
 	</nav>
 	<nav class="rubriques" aria-label={CATEGORIES_NAV_LABEL}>

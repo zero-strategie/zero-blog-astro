@@ -1,0 +1,56 @@
+---
+import Newsletter from '../components/Newsletter.astro';
+import Layout from '../layouts/Layout.astro';
+import { SITE_TITLE, TOOLS } from '../consts';
+---
+
+<Layout title={`${TOOLS.title} — ${SITE_TITLE}`} description={TOOLS.description}>
+	<h1>{TOOLS.title}</h1>
+	<p class="lead">{TOOLS.lead}</p>
+	<div class="tools">
+		{TOOLS.items.map((tool) => (
+			<article class="tool">
+				<h2>{tool.name}</h2>
+				<p class="status">{tool.status}</p>
+				<p>{tool.text}</p>
+				{'link' in tool && (
+					<p>
+						<a href={tool.link.href}>{tool.link.label}</a>
+					</p>
+				)}
+			</article>
+		))}
+	</div>
+	<h2 class="section">{TOOLS.newsletterTitle}</h2>
+	<Newsletter />
+</Layout>
+
+<style>
+	.lead {
+		max-width: var(--measure);
+		font-size: 1.15rem;
+	}
+	.tools {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+		gap: 1rem;
+	}
+	.tool {
+		padding: 0 1rem;
+		border: 2px solid var(--ink);
+	}
+	.tool h2 {
+		margin-top: 1rem;
+		font-size: 1.4rem;
+	}
+	.status {
+		color: var(--ink-red-text);
+		font-family: var(--font-mono);
+		font-weight: 700;
+	}
+	.section {
+		margin-top: 2.5rem;
+		padding-top: 0.5rem;
+		border-top: 4px double var(--ink);
+	}
+</style>
